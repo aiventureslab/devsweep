@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevSweep — reclaim the disk space your dev tools ate</title>
+<meta name="description" content="DevSweep is a small macOS app that finds Xcode, simulator, node_modules, Docker, Homebrew and package-manager caches, shows what each one costs you, and moves what you pick to the Trash. One-time purchase, no subscription, no telemetry.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root{--bg:#0e1a22;--panel:#13242e;--ink:#e6eef2;--muted:#9fb3bd;--accent:#56c4a0;--amber:#f2aa3c;--line:#1f3542}
+  *{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--accent)}main{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:28px}header img{width:64px;height:64px;border-radius:14px}
+  h1{font-size:2.1rem;margin:0;line-height:1.15}h2{margin:48px 0 12px;font-size:1.35rem}
+  .tag{color:var(--muted);margin:0}
+  .cta{display:inline-block;background:var(--accent);color:#06251b;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;margin:8px 10px 8px 0}
+  .cta.secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  .shot{width:100%;border-radius:12px;border:1px solid var(--line);margin:24px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+  table{width:100%;border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+  .price{font-size:2rem;font-weight:800}.small{color:var(--muted);font-size:.9rem}
+  footer{margin-top:60px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+  code{background:#0a141a;padding:1px 6px;border-radius:6px;font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>DevSweep</h1>
+      <p class="tag">Reclaim the disk space your developer tools quietly ate. For macOS 14+.</p>
+    </div>
+  </header>
+
+  <p>Xcode, simulators, <code>node_modules</code>, Docker, Homebrew and a dozen package managers leave tens of gigabytes behind. DevSweep finds them in one scan, shows exactly what each one costs you, and moves what <em>you</em> pick to the Trash. Nothing is deleted behind your back.</p>
+
+  <p>
+    <a class="cta" href="#download">Download free</a>
+    <a class="cta secondary" href="#pricing">Buy a license · $6 once</a>
+  </p>
+
+  <img class="shot" src="screenshot.jpg" alt="DevSweep showing 7.5 GB of reclaimable developer caches on a Mac">
+
+  <h2>What it cleans</h2>
+  <div class="grid">
+    <div class="card"><h3>Xcode</h3><p>DerivedData, Archives (with a warning about dSYMs), iOS/watchOS/tvOS DeviceSupport, simulator caches, Xcode caches.</p></div>
+    <div class="card"><h3>node_modules</h3><p>Found across your home folder with each project's last-activity date. Filter to projects untouched for 30+ days.</p></div>
+    <div class="card"><h3>Package caches</h3><p>npm, Yarn, pnpm, pip, uv, Cargo, Gradle, Go, CocoaPods, Homebrew, Puppeteer/Playwright browsers, Hugging Face models.</p></div>
+    <div class="card"><h3>Docker Desktop</h3><p>Shows the size of the Docker disk image and runs <code>docker system prune</code> for you after a confirmation. The image file itself is never touched.</p></div>
+  </div>
+
+  <h2>How it keeps you safe</h2>
+  <table>
+    <tr><th>Preview first</th><td>Every item is listed with its path, size and last activity before anything happens.</td></tr>
+    <tr><th>Trash, not delete</th><td>Items are moved to the macOS Trash. Empty it yourself when you are sure.</td></tr>
+    <tr><th>Stays in its lane</th><td>DevSweep refuses to touch anything outside the known cache locations and your <code>node_modules</code> folders. Documents, Desktop, Photos and keys are off-limits by design.</td></tr>
+    <tr><th>No telemetry</th><td>Works offline. The only network call is the one-time license activation.</td></tr>
+    <tr><th>Notarized</th><td>Signed with a Developer ID and notarized by Apple. No "unidentified developer" hoops.</td></tr>
+  </table>
+
+  <h2 id="pricing">Pricing</h2>
+  <div class="grid">
+    <div class="card"><h3>Free</h3><p class="price">$0</p><p>Scan everything. Move up to 1 GB to the Trash in total. Enough to see what DevSweep finds on your Mac.</p></div>
+    <div class="card"><h3>License</h3><p class="price">$6 <span class="small">one-time</span></p><p>Unlimited cleaning on one Mac. All future 1.x updates included. No subscription.</p><p style="margin-top:10px"><a class="cta" href="#buy" id="buy" aria-disabled="true" style="opacity:.6;pointer-events:none">Buy a license — coming soon</a></p><p class="small">Checkout and taxes are handled by Dodo Payments (merchant of record). Your key arrives by email right after payment.</p></div>
+  </div>
+
+  <h2 id="download">Download</h2>
+  <p><a class="cta" href="https://github.com/aiventureslab/devsweep/releases/latest/download/DevSweep.dmg">Download DevSweep for macOS</a> <span class="small">macOS 14 Sonoma or later · Apple silicon and Intel · ~1 MB</span></p>
+  <p class="small">Open the DMG, drag DevSweep to Applications, launch. Paste your license key under <em>DevSweep → License…</em> (or the key button in the toolbar) whenever you are ready.</p>
+
+  <h2>FAQ</h2>
+  <table>
+    <tr><th>Is it safe to delete DerivedData / caches?</th><td>Yes. They are rebuilt or re-downloaded on demand. The first build or install after cleaning takes longer, that is all. Xcode Archives are the one exception: DevSweep warns you because they hold the dSYMs for builds you may have shipped.</td></tr>
+    <tr><th>Why not just run a script?</th><td>You can. DevSweep is for seeing the numbers side by side and cleaning safely in two clicks, across all the tools at once.</td></tr>
+    <tr><th>Refunds</th><td>If DevSweep does not work on your Mac, email us within 14 days of purchase for a full refund.</td></tr>
+    <tr><th>Mac App Store?</th><td>No. The App Store sandbox cannot reach the folders DevSweep cleans, so it is sold as a direct download.</td></tr>
+    <tr><th>Who makes this?</th><td>AI Ventures Lab, a small independent studio. The app is built with Swift and SwiftUI with heavy use of AI coding tools, and reviewed and tested by a human before every release.</td></tr>
+  </table>
+
+  <footer>
+    <p>© 2026 AI Ventures Lab · Support: <a href="mailto:jazzybob127+aiventures@gmail.com">jazzybob127+aiventures@gmail.com</a> · <a href="https://bsky.app/profile/aiventureslab.bsky.social">Bluesky</a></p>
+    <p>Privacy: DevSweep collects no personal data and sends no telemetry. License activation sends your key and your Mac's computer name to Dodo Payments to validate it. Purchases are processed by Dodo Payments, the merchant of record; see their <a href="https://dodopayments.com/privacy-policy">privacy policy</a>.</p>
+    <p>特定商取引法に基づく表記：販売事業者の氏名・住所・電話番号は、ご請求いただければ遅滞なく開示します（上記メールアドレスまで）。販売価格 US$6（税込相当。決済は Dodo Payments が代行）。支払方法：クレジットカード等。引渡時期：決済完了後ただちにメールでライセンスキーを送付。返品：ソフトウェアの性質上、原則として返品不可。ただし動作しない場合は購入後14日以内に全額返金。</p>
+  </footer>
+</main>
+</body>
+</html>
