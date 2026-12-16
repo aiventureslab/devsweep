@@ -31,18 +31,29 @@
     <img src="icon.png" alt="">
     <div>
       <h1>DevSweep</h1>
-      <p class="tag">Reclaim the disk space your developer tools quietly ate. For macOS 14+.</p>
+      <p class="tag">Find out where your developer tools are using disk space. For macOS 14+.</p>
     </div>
   </header>
 
-  <p>Xcode, simulators, <code>node_modules</code>, Docker, Homebrew and a dozen package managers leave tens of gigabytes behind. DevSweep finds them in one scan, shows exactly what each one costs you, and moves what <em>you</em> pick to the Trash. Nothing is deleted behind your back.</p>
+  <p>One scan covers Xcode, simulators, <code>node_modules</code>, Docker, Homebrew and a dozen package managers. DevSweep shows what each one is taking, with paths, sizes and last activity, and moves what <em>you</em> select to the Trash.</p>
 
   <p>
-    <a class="cta" href="#download">Download free</a>
-    <a class="cta secondary" href="#pricing">Buy a license · $6 once</a>
+    <a class="cta" href="https://github.com/aiventureslab/devsweep/releases/latest/download/DevSweep.dmg">Download free for macOS</a>
+    <span class="small">Scans are always free. Clean up to 1 GB free, then $6 once for unlimited. <a href="#pricing">Already tried it? Buy a license</a></span>
   </p>
+  <p class="small">macOS 14 Sonoma or later · Apple silicon and Intel · ~1 MB · Signed and notarized by Apple</p>
 
-  <img class="shot" src="screenshot.jpg" alt="DevSweep showing 7.5 GB of reclaimable developer caches on a Mac">
+  <img class="shot" src="screenshot.jpg" alt="DevSweep scan results on one Mac: 7.51 GB across Xcode, npm and other caches">
+  <p class="small">What the first scan found on one Mac. Your numbers will differ.</p>
+
+  <h2>Before you install</h2>
+  <table>
+    <tr><th>Signed and notarized</th><td>Developer ID (Apple Team ID <code>8JWSB38B5A</code>), notarized by Apple and stapled. Check with <code>spctl --assess -vv /Applications/DevSweep.app</code>.</td></tr>
+    <tr><th>Direct download</th><td>The DMG is served from <a href="https://github.com/aiventureslab/devsweep/releases">GitHub Releases</a>. Current version 1.0.0 (2026-12-09), 681,192 bytes.</td></tr>
+    <tr><th>SHA-256</th><td><code>ad8369a5cd1a718e71ffffc8d91a1cf3b0427782bfbdf96221075345ffc8bd5a</code> · verify with <code>shasum -a 256 ~/Downloads/DevSweep.dmg</code></td></tr>
+    <tr><th>No telemetry</th><td>Scanning and cleaning run locally and work offline. The only network call is the one-time license activation.</td></tr>
+    <tr><th>Problems</th><td><a href="https://github.com/aiventureslab/devsweep/issues">Report an issue</a> or <a href="mailto:jazzybob127+aiventures@gmail.com">email support</a>.</td></tr>
+  </table>
 
   <h2>What it cleans</h2>
   <div class="grid">
@@ -55,17 +66,26 @@
   <h2>How it keeps you safe</h2>
   <table>
     <tr><th>Preview first</th><td>Every item is listed with its path, size and last activity before anything happens.</td></tr>
-    <tr><th>Trash, not delete</th><td>Items are moved to the macOS Trash. Empty it yourself when you are sure.</td></tr>
+    <tr><th>Trash, not delete</th><td>Files and folders are moved to the macOS Trash. Empty it yourself when you are sure.</td></tr>
+    <tr><th>Docker is the one exception</th><td>Docker's disk image is never touched. On request, and only after you confirm, DevSweep runs <code>docker system prune -af</code>. That removes stopped containers, unused images, networks and build cache, and it does not go through the Trash.</td></tr>
+    <tr><th>Warns on Xcode Archives</th><td>Archives hold the dSYMs that symbolicate crash logs of builds you shipped. DevSweep shows a warning before you move them.</td></tr>
     <tr><th>Stays in its lane</th><td>DevSweep refuses to touch anything outside the known cache locations and your <code>node_modules</code> folders. Documents, Desktop, Photos and keys are off-limits by design.</td></tr>
     <tr><th>No telemetry</th><td>Works offline. The only network call is the one-time license activation.</td></tr>
     <tr><th>Notarized</th><td>Signed with a Developer ID and notarized by Apple. No "unidentified developer" hoops.</td></tr>
   </table>
 
   <h2 id="pricing">Pricing</h2>
-  <div class="grid">
-    <div class="card"><h3>Free</h3><p class="price">$0</p><p>Scan everything. Move up to 1 GB to the Trash in total. Enough to see what DevSweep finds on your Mac.</p></div>
-    <div class="card"><h3>License</h3><p class="price">$6 <span class="small">one-time</span></p><p>Unlimited cleaning on one Mac. All future 1.x updates included. No subscription.</p><p style="margin-top:10px"><a class="cta" href="https://checkout.dodopayments.com/buy/pdt_0NuBzzIUohlqFlGV5OC9X" id="buy">Buy a license</a></p><p class="small">Checkout and taxes are handled by Dodo Payments (merchant of record). Your key arrives by email right after payment.</p></div>
-  </div>
+  <table>
+    <tr><th></th><th>Free</th><th>Licensed</th></tr>
+    <tr><th>Price</th><td><span class="price">$0</span></td><td><span class="price">$6</span> <span class="small">once</span></td></tr>
+    <tr><th>Scans</th><td>Unlimited</td><td>Unlimited</td></tr>
+    <tr><th>See every result, path and size</th><td>Yes</td><td>Yes</td></tr>
+    <tr><th>Move to Trash</th><td>Up to 1 GB in total</td><td>Unlimited</td></tr>
+    <tr><th>Covers</th><td>No license needed</td><td>One Mac · all 1.x updates · no subscription</td></tr>
+    <tr><th></th><td><a class="cta secondary" href="https://github.com/aiventureslab/devsweep/releases/latest/download/DevSweep.dmg">Download free</a></td><td><a class="cta" href="https://checkout.dodopayments.com/buy/pdt_0NuBzzIUohlqFlGV5OC9X" id="buy">Buy a license</a></td></tr>
+  </table>
+  <p class="small">The free allowance is cumulative across all your cleanups, not per scan. When a selection is larger than what is left of it, DevSweep asks for a license before moving anything; pick a smaller selection or unlock. Docker pruning does not count against the allowance.</p>
+  <p class="small">Checkout and taxes are handled by Dodo Payments (merchant of record). Your key arrives by email right after payment; paste it under <em>DevSweep → License…</em>. If DevSweep does not work on your Mac, email within 14 days for a full refund.</p>
 
   <h2 id="download">Download</h2>
   <p><a class="cta" href="https://github.com/aiventureslab/devsweep/releases/latest/download/DevSweep.dmg">Download DevSweep for macOS</a> <span class="small">macOS 14 Sonoma or later · Apple silicon and Intel · ~1 MB</span></p>
@@ -74,10 +94,10 @@
   <h2>FAQ</h2>
   <table>
     <tr><th>Is it safe to delete DerivedData / caches?</th><td>Yes. They are rebuilt or re-downloaded on demand. The first build or install after cleaning takes longer, that is all. Xcode Archives are the one exception: DevSweep warns you because they hold the dSYMs for builds you may have shipped.</td></tr>
-    <tr><th>Why not just run a script?</th><td>You can. DevSweep is for seeing the numbers side by side and cleaning safely in two clicks, across all the tools at once.</td></tr>
+    <tr><th>Why pay $6 when there are free tools?</th><td>DevCleaner handles Xcode, <code>npkill</code> finds node_modules, <code>brew cleanup</code> handles Homebrew. If those cover you, you may already have what you need. DevSweep puts those categories and a dozen more into one scan, so you can compare them, inspect each path, filter stale projects and clean from one place. The scan is free, so you can see whether that is worth $6 on your Mac before paying.</td></tr>
     <tr><th>Refunds</th><td>If DevSweep does not work on your Mac, email us within 14 days of purchase for a full refund.</td></tr>
     <tr><th>Mac App Store?</th><td>No. The App Store sandbox cannot reach the folders DevSweep cleans, so it is sold as a direct download.</td></tr>
-    <tr><th>Who makes this?</th><td>AI Ventures Lab, a small independent studio. The app is built with Swift and SwiftUI with heavy use of AI coding tools, and reviewed and tested by a human before every release.</td></tr>
+    <tr><th>Who makes this?</th><td>AI Ventures Lab, a small independent label. The app is built with Swift and SwiftUI using AI-assisted development; every release is reviewed and tested by a human on real Macs before it ships. <a href="https://github.com/aiventureslab/devsweep/releases">Release history</a>.</td></tr>
   </table>
 
   <footer>
