@@ -64,9 +64,9 @@
 
   <h2>What it cleans</h2>
   <div class="grid">
-    <div class="card"><h3>Xcode</h3><p>DerivedData, Archives (with a warning about dSYMs), iOS/watchOS/tvOS DeviceSupport, simulator caches, Xcode caches.</p></div>
-    <div class="card"><h3>node_modules</h3><p>Found across your home folder with each project's last-activity date. Filter to projects untouched for 30+ days.</p></div>
-    <div class="card"><h3>Package caches</h3><p>npm, Yarn, pnpm, pip, uv, Cargo, Gradle, Go, CocoaPods, Homebrew, Puppeteer/Playwright browsers, Hugging Face models.</p></div>
+    <div class="card"><h3>Xcode</h3><p>DerivedData, Archives (with a dSYM warning), iOS/watchOS/tvOS/visionOS DeviceSupport, simulator shared caches (<code>CoreSimulator/Caches</code>), Xcode caches. <em>Simulator runtimes are not included — use Xcode → Platforms to remove those.</em></p></div>
+    <div class="card"><h3>node_modules</h3><p>Scanned across your entire home folder with each project's last-activity date. Filter to projects untouched for 30+ days. Hard-linked files (pnpm store) are counted once so the size shown is what actually frees up.</p></div>
+    <div class="card"><h3>Package caches</h3><p>npm, Yarn, pnpm store, pip, uv, Cargo registry, Gradle, Go build cache, CocoaPods, Homebrew bottles, Puppeteer / Playwright browser binaries, Hugging Face model cache.</p></div>
     <div class="card"><h3>Docker Desktop</h3><p>Shows the size of the Docker disk image and runs <code>docker system prune</code> for you after a confirmation. The image file itself is never touched.</p></div>
   </div>
 
@@ -103,7 +103,8 @@
   <h2>FAQ</h2>
   <table>
     <tr><th>Is it safe to delete DerivedData / caches?</th><td>Yes. They are rebuilt or re-downloaded on demand. The first build or install after cleaning takes longer, that is all. Xcode Archives are the one exception: DevSweep warns you because they hold the dSYMs for builds you may have shipped.</td></tr>
-    <tr><th>Why pay $6 when there are free tools?</th><td>DevCleaner handles Xcode, <code>npkill</code> finds node_modules, <code>brew cleanup</code> handles Homebrew. If those cover you, you may already have what you need. DevSweep puts those categories and a dozen more into one scan, so you can compare them, inspect each path, filter stale projects and clean from one place. The scan is free, so you can see whether that is worth $6 on your Mac before paying.</td></tr>
+    <tr><th>Can it delete simulator runtimes?</th><td>No. DevSweep removes <code>CoreSimulator/Caches</code> (dyld shared caches, typically a few hundred MB), but not simulator runtimes. To remove runtimes, open Xcode → Settings → Platforms (Xcode 14+) and delete the ones you do not need. Or run <code>xcrun simctl delete unavailable</code> to remove unavailable simulators first.</td></tr>
+    <tr><th>Why pay $6 when there are free tools?</th><td>DevCleaner handles Xcode, <code>npkill</code> finds node_modules, <code>brew cleanup</code> handles Homebrew. If those cover you, you may already have what you need. DevSweep puts those categories and a dozen more into one scan, so you can compare them, inspect each path, filter stale projects and clean from one place. The scan and inspection are free; pay only if what you find is worth cleaning.</td></tr>
     <tr><th>Refunds</th><td>If DevSweep does not work on your Mac, email us within 14 days of purchase for a full refund.</td></tr>
     <tr><th>Mac App Store?</th><td>No. The App Store sandbox cannot reach the folders DevSweep cleans, so it is sold as a direct download.</td></tr>
     <tr><th>Who makes this?</th><td>AI Ventures Lab, a small independent label. The app is built with Swift and SwiftUI using AI-assisted development; every release is reviewed and tested by a human on real Macs before it ships. <a href="https://github.com/aiventureslab/devsweep/releases">Release history</a>.</td></tr>
