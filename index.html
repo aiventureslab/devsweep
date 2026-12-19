@@ -81,6 +81,16 @@
     <tr><th>Notarized</th><td>Signed with a Developer ID and notarized by Apple. No "unidentified developer" hoops.</td></tr>
   </table>
 
+  <h2>Free tools exist — when does DevSweep make sense?</h2>
+  <table>
+    <tr><th>Goal</th><th>Free alternative</th><th>How DevSweep is different</th></tr>
+    <tr><td>Clean Xcode caches</td><td>DevCleaner for Xcode (free, great)</td><td>No real advantage — use DevCleaner if that is all you need.</td></tr>
+    <tr><td>Nuke stale node_modules</td><td>npkill (CLI)</td><td>DevSweep shows last-activity dates, filters projects untouched for 30+ days, counts pnpm hard-links once so the size is what actually frees up, and moves to Trash instead of deleting.</td></tr>
+    <tr><td>Clear Homebrew cache</td><td><code>brew cleanup</code> (built-in)</td><td>No real advantage — run brew cleanup directly.</td></tr>
+    <tr><td>See everything in one place</td><td>Run 5+ tools separately</td><td>One scan: Xcode, node_modules, npm / Yarn / pnpm / pip / uv / Cargo / Go / CocoaPods / Gradle, Homebrew, Docker, Puppeteer / Playwright, Hugging Face models. Compare sizes across all categories before anything is deleted.</td></tr>
+    <tr><td>Feel confident nothing important was deleted</td><td>Varies — some CLIs have reported dry-run vs. actual-run mismatches</td><td>Everything goes to the macOS Trash so you can recover it. DevSweep will not touch anything outside the known cache locations.</td></tr>
+  </table>
+
   <h2 id="pricing">Pricing</h2>
   <table>
     <tr><th></th><th>Free</th><th>Licensed</th></tr>
